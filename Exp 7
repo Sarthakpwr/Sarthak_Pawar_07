@@ -1,0 +1,61 @@
+// single and multilevel inheritance
+#include <iostream>
+using namespace std;
+
+class Bird
+{
+public:
+    void showBird()
+    {
+        cout << "This is a bird" << endl;
+    }
+};
+
+class Sparrow : public Bird
+{
+public:
+    void showSparrow()
+    {
+        cout << "This is a sparrow" << endl;
+    }
+};
+
+class Machine
+{
+public:
+    void showMachine()
+    {
+        cout << "This is a machine" << endl;
+    }
+};
+
+class Printer : public Machine
+{
+public:
+    void showPrinter()
+    {
+        cout << "This is a printer" << endl;
+    }
+};
+
+class LaserPrinter : public Printer
+{
+public:
+    void showLaser()
+    {
+        cout << "This is a laser printer" << endl;
+    }
+};
+
+int main()
+{
+    Sparrow sparrow;
+    sparrow.showBird();
+    sparrow.showSparrow();
+
+    LaserPrinter printer;
+    printer.showMachine();
+    printer.showPrinter();
+    printer.showLaser();
+    return 0;
+}
