@@ -1,0 +1,74 @@
+// multiple and hierarchical inheritance
+#include <iostream>
+using namespace std;
+
+class Father
+{
+public:
+    void showFather()
+    {
+        cout << "Father" << endl;
+    }
+};
+
+class Mother
+{
+public:
+    void showMother()
+    {
+        cout << "Mother" << endl;
+    }
+};
+
+class Child : public Father, public Mother
+{
+public:
+    void showChild()
+    {
+        cout << "Child" << endl;
+    }
+};
+
+class Fruit
+{
+public:
+    void showFruit()
+    {
+        cout << "Fruit" << endl;
+    }
+};
+
+class Apple : public Fruit
+{
+public:
+    void showApple()
+    {
+        cout << "Apple" << endl;
+    }
+};
+
+class Mango : public Fruit
+{
+public:
+    void showMango()
+    {
+        cout << "Mango" << endl;
+    }
+};
+
+int main()
+{
+    Child child;
+    child.showFather();
+    child.showMother();
+    child.showChild();
+
+    Apple apple;
+    apple.showFruit();
+    apple.showApple();
+
+    Mango mango;
+    mango.showFruit();
+    mango.showMango();
+    return 0;
+}
