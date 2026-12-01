@@ -1,0 +1,80 @@
+// hybrid inheritance and ambiguity
+#include <iostream>
+using namespace std;
+
+class Living
+{
+public:
+    void showLiving()
+    {
+        cout << "Living" << endl;
+    }
+};
+
+class Student : virtual public Living
+{
+public:
+    void showStudent()
+    {
+        cout << "Student" << endl;
+    }
+};
+
+class Player : virtual public Living
+{
+public:
+    void showPlayer()
+    {
+        cout << "Player" << endl;
+    }
+};
+
+class SportsStudent : public Student, public Player
+{
+public:
+    void showSportsStudent()
+    {
+        cout << "Sports student" << endl;
+    }
+};
+
+class Left
+{
+public:
+    void show()
+    {
+        cout << "Left" << endl;
+    }
+};
+
+class Right
+{
+public:
+    void show()
+    {
+        cout << "Right" << endl;
+    }
+};
+
+class Both : public Left, public Right
+{
+public:
+    void showBoth()
+    {
+        Left::show();
+        Right::show();
+    }
+};
+
+int main()
+{
+    SportsStudent person;
+    person.showLiving();
+    person.showStudent();
+    person.showPlayer();
+    person.showSportsStudent();
+
+    Both both;
+    both.showBoth();
+    return 0;
+}
