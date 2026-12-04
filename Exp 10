@@ -1,0 +1,57 @@
+// function and operator overloading
+#include <iostream>
+using namespace std;
+
+class Math
+{
+public:
+    int add(int a, int b)
+    {
+        return a + b;
+    }
+
+    double add(double a, double b)
+    {
+        return a + b;
+    }
+
+    int add(int a, int b, int c)
+    {
+        return a + b + c;
+    }
+};
+
+class Marks
+{
+    int score;
+
+public:
+    Marks(int value)
+    {
+        score = value;
+    }
+
+    Marks operator+(Marks other)
+    {
+        return Marks(score + other.score);
+    }
+
+    void show()
+    {
+        cout << score << endl;
+    }
+};
+
+int main()
+{
+    Math math;
+    cout << math.add(2, 3) << endl;
+    cout << math.add(2.5, 1.5) << endl;
+    cout << math.add(1, 2, 3) << endl;
+
+    Marks first(40);
+    Marks second(35);
+    Marks total = first + second;
+    total.show();
+    return 0;
+}
