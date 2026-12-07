@@ -1,0 +1,124 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// General template class
+template <class T>
+class Calculator {
+private:
+    T firstValue;
+    T secondValue;
+
+public:
+    Calculator(T a = T(), T b = T()) {
+        firstValue = a;
+        secondValue = b;
+    }
+
+    void setValues(T a, T b) {
+        firstValue = a;
+        secondValue = b;
+    }
+
+    T add() const {
+        return firstValue + secondValue;
+    }
+
+    T subtract() const {
+        return firstValue - secondValue;
+    }
+
+    T multiply() const {
+        return firstValue * secondValue;
+    }
+
+    T divide() const {
+        if (secondValue == 0) {
+            throw "Division by zero!";
+        }
+        return firstValue / secondValue;
+    }
+
+    T findLarger() const {
+        return (firstValue > secondValue) ? firstValue : secondValue;
+    }
+
+    T findSmaller() const {
+        return (firstValue < secondValue) ? firstValue : secondValue;
+    }
+
+    void displayResults() const {
+        cout << "Value 1: " << firstValue << endl;
+        cout << "Value 2: " << secondValue << endl;
+        cout << "Addition: " << add() << endl;
+        cout << "Subtraction: " << subtract() << endl;
+        cout << "Multiplication: " << multiply() << endl;
+
+        try {
+            cout << "Division: " << divide() << endl;
+        }
+        catch (const char* message) {
+            cout << "Division Error: " << message << endl;
+        }
+
+        cout << "Larger Value: " << findLarger() << endl;
+        cout << "Smaller Value: " << findSmaller() << endl;
+    }
+};
+
+// Template specialization for strings
+template <>
+class Calculator<string> {
+private:
+    string firstValue;
+    string secondValue;
+
+public:
+    Calculator(string a = "", string b = "") {
+        firstValue = a;
+        secondValue = b;
+    }
+
+    void setValues(string a, string b) {
+        firstValue = a;
+        secondValue = b;
+    }
+
+    string add() const {
+        return firstValue + secondValue;
+    }
+
+    string findLarger() const {
+        return (firstValue > secondValue) ? firstValue : secondValue;
+    }
+
+    string findSmaller() const {
+        return (firstValue < secondValue) ? firstValue : secondValue;
+    }
+
+    void displayResults() const {
+        cout << "Value 1: " << firstValue << endl;
+        cout << "Value 2: " << secondValue << endl;
+        cout << "Concatenation: " << add() << endl;
+        cout << "Larger (lexicographically): " << findLarger() << endl;
+        cout << "Smaller (lexicographically): " << findSmaller() << endl;
+    }
+};
+
+int main() {
+
+    Calculator<int> intCalc(10, 5);
+    intCalc.displayResults();
+
+    cout << endl;
+
+    Calculator<float> floatCalc(3.14, 2.71);
+    floatCalc.displayResults();
+
+    cout << endl;
+
+    Calculator<string> stringCalc("Hello", "World");
+    stringCalc.displayResults();
+
+    return 0;
+}

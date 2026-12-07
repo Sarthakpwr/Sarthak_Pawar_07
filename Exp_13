@@ -1,0 +1,143 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Employee {
+protected:
+    int employeeId;
+    string employeeName;
+    float baseSalary;
+
+public:
+    Employee(int id = 0, string name = "Unknown", float salary = 0) {
+        employeeId = id;
+        employeeName = name;
+        baseSalary = salary;
+    }
+
+    virtual float calculateSalary() = 0;
+    virtual void displayInfo() = 0;
+
+    void setBaseSalary(float salary) {
+        this->baseSalary = salary;
+    }
+
+    Employee& setEmpId(int id) {
+        this->employeeId = id;
+        return *this;
+    }
+
+    Employee& setName(string name) {
+        this->employeeName = name;
+        return *this;
+    }
+
+    virtual ~Employee() {}
+};
+
+class PermanentEmployee : public Employee {
+private:
+    float bonus;
+    float allowances;
+
+public:
+    PermanentEmployee(int id, string name, float salary,
+                      float employeeBonus, float employeeAllowances)
+        : Employee(id, name, salary) {
+        bonus = employeeBonus;
+        allowances = employeeAllowances;
+    }
+
+    float calculateSalary() override {
+        return baseSalary + bonus + allowances;
+    }
+
+    void displayInfo() override {
+        cout << "--- Permanent Employee ---" << endl;
+        cout << "ID: " << employeeId << endl;
+        cout << "Name: " << employeeName << endl;
+        cout << "Base Salary: " << baseSalary << endl;
+        cout << "Bonus: " << bonus << endl;
+        cout << "Allowances: " << allowances << endl;
+        cout << "Total Salary: " << calculateSalary() << endl;
+    }
+};
+
+class ContractEmployee : public Employee {
+private:
+    int contractDuration;
+    float hourlyRate;
+    int hoursWorked;
+
+public:
+    ContractEmployee(int id, string name, float salary,
+                     int duration, float rate, int hours)
+        : Employee(id, name, salary) {
+        contractDuration = duration;
+        hourlyRate = rate;
+        hoursWorked = hours;
+    }
+
+    float calculateSalary() override {
+        return hourlyRate * hoursWorked;
+    }
+
+    void displayInfo() override {
+        cout << "--- Contract Employee ---" << endl;
+        cout << "ID: " << employeeId << endl;
+        cout << "Name: " << employeeName << endl;
+        cout << "Contract Duration: " << contractDuration << " months" << endl;
+        cout << "Hourly Rate: " << hourlyRate << endl;
+        cout << "Hours Worked: " << hoursWorked << endl;
+        cout << "Total Salary: " << calculateSalary() << endl;
+    }
+};
+
+void demonstratePointers() {
+    cout << "\n=== Pointers to Objects ===" << endl;
+
+    PermanentEmployee permanentEmp(101, "John Doe", 50000, 10000, 5000);
+    ContractEmployee contractEmp(102, "Jane Smith", 0, 6, 200, 160);
+
+    PermanentEmployee* employeePointer = &permanentEmp;
+    employeePointer->displayInfo();
+
+    Employee* employeeList[2];
+
+    employeeList[0] = new PermanentEmployee(103, "Bob Johnson", 60000, 15000, 7000);
+    employeeList[1] = new ContractEmployee(104, "Alice Brown", 0, 3, 250, 150);
+
+    for (int index = 0; index < 2; index++) {
+        employeeList[index]->displayInfo();
+        delete employeeList[index];
+    }
+}
+
+void demonstrateThisPointer() {
+    cout << "\n=== this Pointer and Method Chaining ===" << endl;
+
+    PermanentEmployee permanentEmp;
+
+    permanentEmp.setEmpId(105)
+                 .setName("Charlie Wilson")
+                 .setBaseSalary(45000);
+
+    permanentEmp.displayInfo();
+}
+
+int main() {
+    PermanentEmployee permanentEmp(1001, "David Miller", 55000, 12000, 6000);
+
+    ContractEmployee contractEmp(1002, "Sarah Davis", 0, 4, 180, 160);
+
+    permanentEmp.displayInfo();
+
+    cout << endl;
+
+    contractEmp.displayInfo();
+
+    demonstratePointers();
+    demonstrateThisPointer();
+
+    return 0;
+}

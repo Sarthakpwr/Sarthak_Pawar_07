@@ -1,0 +1,108 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+class Calculator {
+public:
+    int add(int num1, int num2) {
+        return num1 + num2;
+    }
+
+    double add(double num1, double num2) {
+        return num1 + num2;
+    }
+
+    int add(int num1, int num2, int num3) {
+        return num1 + num2 + num3;
+    }
+
+    double divide(int numerator, int denominator) {
+        if (denominator == 0) {
+            cout << "Division by zero!" << endl;
+            return 0;
+        }
+        return (double) numerator / denominator;
+    }
+
+    double divide(double numerator, double denominator) {
+        if (denominator == 0) {
+            cout << "Division by zero!" << endl;
+            return 0;
+        }
+        return numerator / denominator;
+    }
+};
+
+class Distance {
+private:
+    int feet;
+    int inches;
+
+    void normalize() {
+        if (inches >= 12) {
+            feet += inches / 12;
+            inches = inches % 12;
+        }
+    }
+
+public:
+    Distance(int inputFeet = 0, int inputInches = 0)
+        : feet(inputFeet), inches(inputInches) {
+        normalize();
+    }
+
+    Distance operator+(const Distance &distance) {
+        Distance result;
+        result.feet = feet + distance.feet;
+        result.inches = inches + distance.inches;
+        result.normalize();
+        return result;
+    }
+
+    Distance operator-(const Distance &distance) {
+        int firstDistance = feet * 12 + inches;
+        int secondDistance = distance.feet * 12 + distance.inches;
+
+        int difference = firstDistance - secondDistance;
+
+        if (difference < 0) {
+            cout << "Negative distance!" << endl;
+            return Distance(0, 0);
+        }
+
+        return Distance(difference / 12, difference % 12);
+    }
+
+    bool operator==(const Distance &distance) {
+        return (feet == distance.feet && inches == distance.inches);
+    }
+
+    friend ostream &operator<<(ostream &output, const Distance &distance) {
+        output << distance.feet << " feet " << distance.inches << " inches ";
+        return output;
+    }
+};
+
+int main() {
+    Calculator calculator;
+
+    cout << "Add int: " << calculator.add(5, 3) << endl;
+    cout << "Add double: " << calculator.add(5.5, 3.2) << endl;
+    cout << "Add 3 ints: " << calculator.add(5, 3, 2) << endl;
+
+    Distance distance1(5, 8), distance2(3, 6);
+
+    Distance sum = distance1 + distance2;
+    Distance difference = distance1 - distance2;
+
+    cout << "Distance 1: " << distance1 << endl;
+    cout << "Distance 2: " << distance2 << endl;
+    cout << "Distance addition: " << sum << endl;
+    cout << "Distance subtraction: " << difference << endl;
+
+    cout << "Distance 1 == Distance 2: "
+         << (distance1 == distance2 ? "True" : "False") << endl;
+
+    return 0;
+}
+
